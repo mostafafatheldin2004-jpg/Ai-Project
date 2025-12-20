@@ -1,10 +1,8 @@
-════════════════════════════════════════════════════
-🧠 Maze Pathfinding Problem – AI Search Algorithms
+ 🧠 Maze Pathfinding Problem – AI Search Algorith
 ════════════════════════════════════════════════════
 
-────────────────────────────────────────────
 📌 1. Introduction
-────────────────────────────────────────────
+
 This project focuses on solving a maze pathfinding problem using classical
 Artificial Intelligence search algorithms on a small 3 × 3 maze.
 
@@ -13,7 +11,7 @@ to a predefined goal cell while avoiding walls, and to compare the
 performance of uninformed search algorithms (BFS and DFS) with an
 informed search algorithm (A*).
 
-────────────────────────────────────────────
+
 🧩 2. Maze Description (3 × 3 Grid)
 ────────────────────────────────────────────
 • Maze size: 3 × 3 grid
@@ -34,7 +32,7 @@ informed search algorithm (A*).
 Since diagonal movement is not allowed, Manhattan distance is an
 appropriate heuristic for grid-based pathfinding in this maze.
 
-────────────────────────────────────────────
+
 ⚙️ 3. Implemented Algorithms
 ────────────────────────────────────────────
 The following search algorithms were implemented and tested on the same
@@ -56,7 +54,7 @@ The following search algorithms were implemented and tested on the same
 • Combines actual cost and estimated cost to prioritize nodes closer
   to the target
 
-────────────────────────────────────────────
+
 🧮 4. A* Algorithm Details
 ────────────────────────────────────────────
 For each node n in the 3 × 3 maze, A* computes:
@@ -67,7 +65,7 @@ For each node n in the 3 × 3 maze, A* computes:
 
    f(n) = g(n) + h(n)
 
-────────────────────────────────────────────
+
 📐 Heuristic Function (Manhattan Distance)
 ────────────────────────────────────────────
 The heuristic used in this project is Manhattan Distance:
@@ -82,7 +80,7 @@ This heuristic is suitable for the 3 × 3 maze because:
 • Movement is restricted to four directions
 • It never overestimates the actual shortest path cost
 
-────────────────────────────────────────────
+
 ⭐ 5. Characteristics of A*
 ────────────────────────────────────────────
 • Informed search: Uses heuristic knowledge
@@ -93,7 +91,7 @@ This heuristic is suitable for the 3 × 3 maze because:
 As a result, A* guarantees finding the optimal (shortest) path from
 (0, 0) to (2, 2).
 
-────────────────────────────────────────────
+
 📊 6. Heuristic Effectiveness Analysis
 ────────────────────────────────────────────
 In the 3 × 3 maze, Manhattan distance efficiently guides the search
@@ -104,7 +102,7 @@ Compared to BFS and DFS:
 • The search is more focused
 • Execution time is minimal due to the small maze size
 
-────────────────────────────────────────────
+
 📈 7. Performance Evaluation Metrics
 ────────────────────────────────────────────
 Each algorithm was evaluated on the same 3 × 3 maze using:
@@ -113,7 +111,7 @@ Each algorithm was evaluated on the same 3 × 3 maze using:
 • Number of explored nodes – Total visited cells
 • Execution time – Time required to find a solution
 
-────────────────────────────────────────────
+
 🎨 8. Visualization
 ────────────────────────────────────────────
 • Blue cells → Explored nodes
@@ -121,7 +119,7 @@ Each algorithm was evaluated on the same 3 × 3 maze using:
 • Start cell (0, 0) → Highlighted with a unique color
 • Goal cell (2, 2) → Highlighted with a unique color
 
-────────────────────────────────────────────
+
 🏁 9. Conclusion
 ────────────────────────────────────────────
 This project demonstrates how different AI search algorithms behave on
@@ -134,7 +132,7 @@ and optimality.
 By using Manhattan distance as an admissible heuristic, A* successfully
 finds the shortest path with minimal exploration.
 
-────────────────────────────────────────────
+
 📝 10. Notes
 ────────────────────────────────────────────
 • All moves have equal cost (cost = 1)
