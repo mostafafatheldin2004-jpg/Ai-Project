@@ -1,138 +1,143 @@
-# Maze Pathfinding Problem – AI Search Algorithms Project
+════════════════════════════════════════════════════
+🧠 Maze Pathfinding Problem – AI Search Algorithms
+════════════════════════════════════════════════════
 
-## 1. Introduction
+────────────────────────────────────────────
+📌 1. Introduction
+────────────────────────────────────────────
+This project focuses on solving a maze pathfinding problem using classical
+Artificial Intelligence search algorithms on a small 3 × 3 maze.
 
-This project focuses on solving a maze pathfinding problem using classical Artificial Intelligence search algorithms. The objective is to compare **uninformed search algorithms** (BFS and DFS) with an **informed search algorithm** (A*) in terms of efficiency and optimality.
+The objective is to find the shortest path from a predefined start cell
+to a predefined goal cell while avoiding walls, and to compare the
+performance of uninformed search algorithms (BFS and DFS) with an
+informed search algorithm (A*).
 
-The maze is represented as a two-dimensional grid, and the task is to find the shortest path from a fixed start point to a fixed goal point while avoiding obstacles (walls).
+────────────────────────────────────────────
+🧩 2. Maze Description (3 × 3 Grid)
+────────────────────────────────────────────
+• Maze size: 3 × 3 grid
 
----
+• Cell representation:
+   ▸ 0 → Free cell (walkable)
+   ▸ 1 → Wall (blocked cell)
 
-## 2. Maze Description
+• Start position: (0, 0)
+• Goal position: (2, 2)
 
-* **Maze size:** 20 × 20 grid
-* **Cell representation:**
+• Allowed movements:
+   ↑ Up   ↓ Down   ← Left   → Right
 
-  * `0` → Free cell (walkable)
-  * `1` → Wall (blocked cell)
-* **Start position:** (0, 0)
-* **Goal position:** (19, 19)
-* **Allowed movements:**
+• Movement cost:
+   ▸ All moves have equal cost = 1
 
-  * Up
-  * Down
-  * Left
-  * Right
-* **Movement cost:**
+Since diagonal movement is not allowed, Manhattan distance is an
+appropriate heuristic for grid-based pathfinding in this maze.
 
-  * All moves have equal cost = 1
+────────────────────────────────────────────
+⚙️ 3. Implemented Algorithms
+────────────────────────────────────────────
+The following search algorithms were implemented and tested on the same
+3 × 3 maze configuration:
 
-Since diagonal movement is not allowed, the problem naturally fits grid-based pathfinding using Manhattan distance.
+🔹 3.1 Breadth-First Search (BFS)
+• Explores the maze level by level starting from the start cell
+• Guarantees the shortest path in an unweighted grid
+• Explores unnecessary nodes due to lack of heuristic guidance
 
+🔹 3.2 Depth-First Search (DFS)
+• Explores one path as deeply as possible before backtracking
+• Does not guarantee the shortest path
+• The resulting path depends on the exploration order
 
-## 3. Implemented Algorithms
+🔹 3.3 A* Search Algorithm
+• Informed search algorithm
+• Uses a heuristic function to guide the search toward the goal
+• Combines actual cost and estimated cost to prioritize nodes closer
+  to the target
 
-The following search algorithms were implemented and evaluated:
+────────────────────────────────────────────
+🧮 4. A* Algorithm Details
+────────────────────────────────────────────
+For each node n in the 3 × 3 maze, A* computes:
 
-### 3.1 Breadth-First Search (BFS)
+• g(n): Actual cost from the start cell to node n
+• h(n): Estimated cost from node n to the goal cell
+• f(n): Total estimated cost
 
-* Explores the maze level by level.
-* Guarantees the shortest path in an unweighted grid.
-* Explores a large number of nodes because it does not use any heuristic.
+   f(n) = g(n) + h(n)
 
-### 3.2 Depth-First Search (DFS)
+────────────────────────────────────────────
+📐 Heuristic Function (Manhattan Distance)
+────────────────────────────────────────────
+The heuristic used in this project is Manhattan Distance:
 
-* Explores one path as deep as possible before backtracking.
-* Does **not** guarantee the shortest path.
-* Usually explores fewer nodes initially but may get stuck in long or inefficient paths.
-
-### 3.3 A* Search Algorithm
-
-* An informed search algorithm that uses a heuristic function to guide the search toward the goal.
-* Combines actual cost and estimated cost to select the best node to explore next.
-
-
-## 4. A* Algorithm Details
-
-A* uses the following cost functions:
-
-* **g(n):** Actual cost from the start node to node *n*
-* **h(n):** Estimated cost from node *n* to the goal
-* **f(n):** Total estimated cost
-
-[ f(n) = g(n) + h(n) ]
-
-### Heuristic Function
-
-The heuristic used in this project is **Manhattan Distance**:
-
-[ h(n) = |x_1 - x_2| + |y_1 - y_2| ]
+   h(n) = |x₁ − x₂| + |y₁ − y₂|
 
 Where:
+• (x₁, y₁) → current cell
+• (x₂, y₂) → goal cell (2, 2)
 
-* ((x_1, y_1)) is the current cell
-* ((x_2, y_2)) is the goal cell
+This heuristic is suitable for the 3 × 3 maze because:
+• Movement is restricted to four directions
+• It never overestimates the actual shortest path cost
 
-This heuristic is suitable because:
+────────────────────────────────────────────
+⭐ 5. Characteristics of A*
+────────────────────────────────────────────
+• Informed search: Uses heuristic knowledge
+• Optimal: Always finds the shortest path
+• Complete: Guaranteed to find a solution if one exists
+• Admissible heuristic: Manhattan distance ensures correctness
 
-* Movement is allowed only in four directions
-* It never overestimates the actual path cost
+As a result, A* guarantees finding the optimal (shortest) path from
+(0, 0) to (2, 2).
 
-
-## 5. Characteristics of A*
-
-* **Informed search:** Uses heuristic knowledge to guide the search
-* **Optimal:** Always finds the shortest path when the heuristic is admissible
-* **Complete:** Guaranteed to find a solution if one exists
-* **Admissible heuristic:** Manhattan distance never overestimates the true cost
-
-As a result, A* guarantees finding the optimal (shortest) path in the maze.
-
-
-## 6. Heuristic Effectiveness Analysis
-
-The Manhattan distance heuristic significantly improves search efficiency in the 20 × 20 maze. Although it does not directly consider walls, it provides a strong directional guide toward the goal.
+────────────────────────────────────────────
+📊 6. Heuristic Effectiveness Analysis
+────────────────────────────────────────────
+In the 3 × 3 maze, Manhattan distance efficiently guides the search
+toward the goal.
 
 Compared to BFS and DFS:
+• A* explores fewer unnecessary cells
+• The search is more focused
+• Execution time is minimal due to the small maze size
 
-* A* explores fewer unnecessary nodes
-* The search is more focused toward the target
-* Execution time is generally lower
+────────────────────────────────────────────
+📈 7. Performance Evaluation Metrics
+────────────────────────────────────────────
+Each algorithm was evaluated on the same 3 × 3 maze using:
 
-This makes A* more efficient while still guaranteeing optimality.
+• Path length – Number of steps from (0, 0) to (2, 2)
+• Number of explored nodes – Total visited cells
+• Execution time – Time required to find a solution
 
+────────────────────────────────────────────
+🎨 8. Visualization
+────────────────────────────────────────────
+• Blue cells → Explored nodes
+• Red path → Final path from start to goal
+• Start cell (0, 0) → Highlighted with a unique color
+• Goal cell (2, 2) → Highlighted with a unique color
 
-## 7. Performance Evaluation Metrics
+────────────────────────────────────────────
+🏁 9. Conclusion
+────────────────────────────────────────────
+This project demonstrates how different AI search algorithms behave on
+a small 3 × 3 maze.
 
-Each algorithm was evaluated using the following criteria:
+While BFS guarantees the shortest path and DFS explores deeply without
+optimality guarantees, A* achieves the best balance between efficiency
+and optimality.
 
-1. **Path length** – Number of steps from start to goal
-2. **Number of explored nodes** – Total visited cells during the search
-3. **Execution time** – Time required to find the solution
+By using Manhattan distance as an admissible heuristic, A* successfully
+finds the shortest path with minimal exploration.
 
-These metrics clearly show the advantage of heuristic-based search (A*) over uninformed search methods (BFS and DFS).
-
-
-## 8. Visualization
-
-* **Blue cells:** Explored nodes
-* **Red path:** Final path found by the algorithm
-* **Start cell:** Highlighted with a unique color
-* **Goal cell:** Highlighted with a unique color
-
-The visualization helps illustrate how each algorithm explores the maze differently.
-
-
-## 9. Conclusion
-
-This project demonstrates how different AI search algorithms perform on the same maze problem. While BFS guarantees the shortest path and DFS explores deeply without guarantees, A* achieves the best balance between efficiency and optimality.
-
-By using an admissible heuristic such as Manhattan distance, A* significantly reduces the number of explored nodes and execution time while still finding the shortest path. This makes A* the most effective algorithm for grid-based maze pathfinding problems.
-
-
-## 10. Notes
-
-* All moves have equal cost (cost = 1)
-* Walls are blocked and do not have traversal costs
-* The maze is static and deterministic
+────────────────────────────────────────────
+📝 10. Notes
+────────────────────────────────────────────
+• All moves have equal cost (cost = 1)
+• Walls are blocked and cannot be traversed
+• The maze environment is static and deterministic
 
